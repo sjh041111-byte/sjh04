@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>신종현의 포트폴리오</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-color: #f9fafb;
+      --surface-color: #ffffff;
+      --text-primary: #1f2937;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent-color: #4f46e5;
+      --accent-hover: #4338ca;
+      --border-color: #e5e7eb;
+      --tag-bg: #ffffff;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    body.dark-mode {
+      --bg-color: #111827;
+      --surface-color: #1f2937;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent-color: #6366f1;
+      --accent-hover: #818cf8;
+      --border-color: #374151;
+      --tag-bg: #1f2937;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 헤더 */
+    header {
+      padding: 20px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .logo-badge {
+      background-color: #4338ca;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    .theme-btn {
+      background-color: var(--surface-color);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      padding: 72px 0 84px;
+    }
+
+    .hero-subtitle {
+      color: var(--accent-color);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* 공통 섹션 */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    /* 프로젝트 그리드 */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-thumb {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .thumb-burger {
+      background: linear-gradient(135deg, #6d2825 0%, #b93832 100%);
+    }
+
+    .thumb-intro {
+      background: linear-gradient(135deg, #325453 0%, #5da18b 100%);
+    }
+
+    .thumb-html {
+      background: linear-gradient(135deg, #313b82 0%, #586be6 100%);
+    }
+
+    .card-body {
+      padding: 22px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background-color: var(--tag-bg);
+      border: 1px solid var(--border-color);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .card-link {
+      font-size: 13px;
+      color: var(--accent-color);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+      align-self: flex-start;
+    }
+
+    /* 사용 기술 */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+    }
+
+    /* 연락처 */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-list a {
+      color: var(--accent-color);
+      font-size: 15px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      align-self: flex-start;
+    }
+
+    /* 푸터 */
+    footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border-color);
+      padding: 28px 0 48px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* 반응형 처리 */
+    @media (max-width: 768px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 34px;
+      }
+
+      nav {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 내비게이션 -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge">EJ</span>
+        <span>신종현</span>
+      </a>
+      <nav>
+        <a href="#about">소개</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#contact">연락처</a>
+        <button type="button" class="theme-btn" id="themeToggle">다크 모드</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 히어로 (소개) 섹션 -->
+    <section class="hero" id="about">
+      <p class="hero-subtitle">FRONTEND PORTFOLIO</p>
+      <h1 class="hero-title">신종현의 포트폴리오</h1>
+      <p class="hero-desc">한신대학교 소프트웨어학과에서 공부하며 웹 화면을 만듭니다.</p>
+      <a href="#projects" class="btn-primary">프로젝트 보기</a>
+    </section>
+
+    <!-- 프로젝트 섹션 -->
+    <section id="projects">
+      <h2 class="section-title">프로젝트</h2>
+      <div class="project-grid">
+        
+        <!-- 카드 1 -->
+        <article class="card">
+          <div class="card-thumb thumb-burger">Burger House</div>
+          <div class="card-body">
+            <h3 class="card-title">Burger House</h3>
+            <p class="card-desc">Flexbox·Grid·반응형 디자인을 적용한 버거 가게 랜딩 페이지.</p>
+            <div class="card-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+            <a href="https://github.com/sjh04" target="_blank" rel="noopener noreferrer" class="card-link">GitHub에서 보기</a>
+          </div>
+        </article>
+
+        <!-- 카드 2 -->
+        <article class="card">
+          <div class="card-thumb thumb-intro">자기소개</div>
+          <div class="card-body">
+            <h3 class="card-title">자기소개 페이지</h3>
+            <p class="card-desc">시맨틱 태그와 표로 구성한 자기소개 페이지.</p>
+            <div class="card-tags">
+              <span class="tag">HTML</span>
+            </div>
+            <a href="https://github.com/sjh04" target="_blank" rel="noopener noreferrer" class="card-link">GitHub에서 보기</a>
+          </div>
+        </article>
+
+        <!-- 카드 3 -->
+        <article class="card">
+          <div class="card-thumb thumb-html">HTML 실습</div>
+          <div class="card-body">
+            <h3 class="card-title">HTML 문서 작성 실습</h3>
+            <p class="card-desc">시맨틱 태그 활용과 웹 접근성 연습.</p>
+            <div class="card-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">접근성</span>
+            </div>
+            <a href="https://github.com/sjh04" target="_blank" rel="noopener noreferrer" class="card-link">GitHub에서 보기</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 사용 기술 섹션 -->
+    <section id="skills">
+      <h2 class="section-title">사용 기술</h2>
+      <div class="skills-list">
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">Flexbox</span>
+        <span class="skill-pill">Grid</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">GitHub Pages</span>
+      </div>
+    </section>
+
+    <!-- 연락처 섹션 -->
+    <section id="contact">
+      <h2 class="section-title">연락처</h2>
+      <div class="contact-list">
+        <a href="mailto:kejkej1103@gmail.com">sinjonghyeon65@gmail.com</a>
+        <a href="https://github.com/eunjaekim-hs" target="_blank" rel="noopener noreferrer">github.com/sjh04</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer>
+    <div class="container">
+      © 2026 신종현
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      if (body.classList.contains('dark-mode')) {
+        themeToggle.textContent = '라이트 모드';
+      } else {
+        themeToggle.textContent = '다크 모드';
+      }
+    });
+  </script>
+</body>
+</html>
